@@ -187,6 +187,45 @@
         }
         .product img, .carousel img { max-width: 100%; }
 
+
+        /* Product quantity controls */
+        .product-cart-control {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .product-cart-control button {
+            min-width: 38px;
+            padding: 8px 12px;
+        }
+        .product-cart-control .quantity-number {
+            min-width: 24px;
+            font-weight: bold;
+        }
+
+        /* Keep cart controls spaced and easy to use */
+        .cart ul {
+            padding: 0;
+        }
+        .cart ul li {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 10px;
+            margin: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart ul li button {
+            min-width: 38px;
+            margin: 0 3px;
+        }
+        .cart ul li .cart-item-details {
+            flex: 1 1 220px;
+        }
+
         /* Logout Button */
         .logout {
             margin-left: auto; /* Push to the right */
@@ -210,7 +249,7 @@
         <div class="logo">E-Shop</div>
         <input type="text" class="search-bar" id="search-input" placeholder="Search products..." oninput="searchProducts()">
         <ul>
-            <li><a href="#" onclick="reloadHome('home')">Home</a></li>
+            <li><a href="https://goutham022006.github.io/Online-Shoping/">Home</a></li>
             <li><a href="#" onclick="showSection('cart')">Cart (<span id="cart-count">0</span>)</a></li>
             <li><a class="nav-link logout" href="#" onclick="logout(); return false;">Logout</a></li>
         </ul>
@@ -218,10 +257,10 @@
 
     <!-- Carousel -->
     <div id="carousel" class="carousel">
-        <img src="https://opalwebdesign.com/wp-content/uploads/2014/03/ecommerce-SLIDER.jpg" class="active" alt="Slide 1">
-        <img src="https://static.vecteezy.com/system/resources/thumbnails/004/299/806/small/online-shopping-on-phone-buy-sell-business-digital-web-banner-application-money-advertising-payment-ecommerce-illustration-search-vector.jpg" alt="Slide 2">
-        <img src="https://www.shutterstock.com/image-vector/paper-art-shopping-online-on-260nw-2074005938.jpg" alt="Slide 3">
-        <img src="https://www.shutterstock.com/image-vector/ecommerce-website-banner-template-presents-260nw-2252124451.jpg" alt="Slide 4">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&auto=format&fit=crop&q=80" class="active" alt="Clothing store">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&auto=format&fit=crop&q=80" alt="Fashion and accessories">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600&auto=format&fit=crop&q=80" alt="Clothing collection">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600&auto=format&fit=crop&q=80" alt="Shopping checkout">
         <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
         <button class="next" onclick="changeSlide(1)">&#10095;</button>
     </div>
@@ -254,121 +293,121 @@
             <img src="https://d2xamzlzrdbdbn.cloudfront.net/products/21bdaba1-f7ea-4803-9055-1758cbaadb1123080644_416x416.jpg" alt="Smart Watch">
             <h3>Smart Watch</h3>
             <p>Price: $100</p>
-            <button onclick="addToCart(1)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-1"><button onclick="addToCart(1)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="2" data-name="Sunglasses" data-price="50" data-category="Accessories">
             <img src="https://eyebuyclassic.com/cdn/shop/products/VintageSteampunkSquareSunglasses-17.jpg?v=1674749166&width=1445" alt="Sunglasses">
             <h3>Sunglasses</h3>
             <p>Price: $50</p>
-            <button onclick="addToCart(2)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-2"><button onclick="addToCart(2)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="3" data-name="T-Shirt" data-price="25" data-category="Clothing">
             <img src="https://chriscross.in/cdn/shop/files/ChrisCrossPlainNavyBlueT-Shirt.jpg?v=1695720154&width=2048" alt="T-Shirt">
             <h3>T-Shirt</h3>
             <p>Price: $25</p>
-            <button onclick="addToCart(3)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-3"><button onclick="addToCart(3)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="4" data-name="Shirt" data-price="30" data-category="Clothing">
             <img src="https://images-cdn.ubuy.co.in/65a1c94f1d13b77c3d5ae9c4-t-shirts-for-men-mens-summer-fashion.jpg" alt="Shirt">
             <h3>Shirt</h3>
             <p>Price: $30</p>
-            <button onclick="addToCart(4)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-4"><button onclick="addToCart(4)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="5" data-name="Pants" data-price="40" data-category="Clothing">
             <img src="https://cdn.shopify.com/s/files/1/1080/7430/files/FieldPants-Main-Tussock-RGB_54e84f7e-0b62-46cf-86e4-d21c1c9a73b0.jpg?v=1710449044" alt="Pants">
             <h3>Pants</h3>
             <p>Price: $40</p>
-            <button onclick="addToCart(5)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-5"><button onclick="addToCart(5)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="6" data-name="Headset" data-price="75" data-category="Electronics">
             <img src=" https://www.cherry-world.com/media/catalog/product/cache/661c0bae3bb54b88fbb1b415a9d390cb/x/t/xtrfy-h2-front_black_web.jpg"alt="Headset">
             <h3>Headset</h3>
             <p>Price: $75</p>
-            <button onclick="addToCart(6)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-6"><button onclick="addToCart(6)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="7" data-name="Smart Watch 2" data-price="120" data-category="Electronics">
             <img src="https://images-cdn.ubuy.co.in/633b12488d2edc65997f4c1f-smart-watch-bluetooth-smartwatch-touch.jpg" alt="Smart Watch 2">
             <h3>Smart Watch 2</h3>
             <p>Price: $120</p>
-            <button onclick="addToCart(7)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-7"><button onclick="addToCart(7)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="8" data-name="Sunglasses 2" data-price="55" data-category="Accessories">
             <img src="https://fashionrazor.com/cdn/shop/products/0_POLARKING-Brand-Stylish-Steampunk-Metal-Frame-Polarized-Sunglasses-For-Men-Driving-Sun-Glasses-For-Traveling-Fishing_1_4f9e71d2-2803-47e3-906b-d1b61735165b_500x.jpg?v=1598089508" alt="Sunglasses 2">
             <h3>Sunglasses 2</h3>
             <p>Price: $55</p>
-            <button onclick="addToCart(8)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-8"><button onclick="addToCart(8)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="9" data-name="Casual T-Shirt" data-price="28" data-category="Clothing">
             <img src="https://i5.walmartimages.com/seo/Lake-Life-Funny-T-Shirt-X-Large-Dark-Gray-Heather_1440d2cf-b215-4960-be20-9154481c4905.7030e37773a13d97eda2af2e2f648f8e.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" alt="Casual T-Shirt">
             <h3>Casual T-Shirt</h3>
             <p>Price: $28</p>
-            <button onclick="addToCart(9)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-9"><button onclick="addToCart(9)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="10" data-name="Formal Shirt" data-price="35" data-category="Clothing">
             <img src="https://bolesofboyle.com/cdn/shop/products/1653135995_003337_NAVY_1080x.jpg?v=1653136313" alt="Formal Shirt">
             <h3>Formal Shirt</h3>
             <p>Price: $35</p>
-            <button onclick="addToCart(10)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-10"><button onclick="addToCart(10)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="11" data-name="Jeans" data-price="60" data-category="Clothing">
             <img src="https://5.imimg.com/data5/MT/IX/KZ/SELLER-63099246/kids-stylish-jeans-250x250.jpg" alt="Jeans">
             <h3>Jeans</h3>
             <p>Price: $60</p>
-            <button onclick="addToCart(11)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-11"><button onclick="addToCart(11)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="12" data-name="Wireless Headset" data-price="80" data-category="Electronics">
             <img src="https://www.bhphotovideo.com/images/fb/logitech_g_981_001268_pro_x_2_wireless_1763227.jpg" alt="Wireless Headset">
             <h3>Wireless Headset</h3>
             <p>Price: $80</p>
-            <button onclick="addToCart(12)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-12"><button onclick="addToCart(12)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="13" data-name="Smart Watch 3" data-price="150" data-category="Electronics">
             <img src="https://www.maximawatches.com/cdn/shop/products/X142PBSB661001_62b2f73e-fff8-4468-b222-b59eb838c6eb.png?v=1651902208" alt="Smart Watch 3">
             <h3>Smart Watch 3</h3>
             <p>Price: $150</p>
-            <button onclick="addToCart(13)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-13"><button onclick="addToCart(13)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="14" data-name="Sunglasses 3" data-price="45" data-category="Accessories">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAGkgokQWkeIrVRPnZyhMWocf70GRzDiU9Xw&s" alt="Sunglasses 3">
             <h3>Sunglasses 3</h3>
             <p>Price: $45</p>
-            <button onclick="addToCart(14)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-14"><button onclick="addToCart(14)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="15" data-name="Sports T-Shirt" data-price="30" data-category="Clothing">
             <img src="https://shop.inkholic.in/wp-content/uploads/2021/12/RN1900.jpg" alt="Sports T-Shirt">
             <h3>Sports T-Shirt</h3>
             <p>Price: $30</p>
-            <button onclick="addToCart(15)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-15"><button onclick="addToCart(15)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="16" data-name="Cotton Shirt" data-price="50" data-category="Clothing">
             <img src="https://www.alayacotton.in/cdn/shop/products/ElegantSlimFitMenFullSleeveShirt_Tan_1ff9db35-d281-4054-8288-272449420a75.jpg?v=1655962467&width=1080" alt="Cotton Shirt">
             <h3>Cotton Shirt</h3>
             <p>Price: $50</p>
-            <button onclick="addToCart(16)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-16"><button onclick="addToCart(16)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="17" data-name="Khaki Pants" data-price="70" data-category="Clothing">
             <img src="https://hardwick.com/cdn/shop/files/730_KP03_KHAK_2048x2048_299cf1fd-eef8-4c51-b176-866d1cff61a4.jpg?v=1700579820" alt="Khaki Pants">
             <h3>Khaki Pants</h3>
             <p>Price: $70</p>
-            <button onclick="addToCart(17)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-17"><button onclick="addToCart(17)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="18" data-name="Bluetooth Headset" data-price="90" data-category="Electronics">
             <img src="https://m.media-amazon.com/images/I/61oXiDcwvPL._AC_UF1000,1000_QL80_.jpg" alt="Bluetooth Headset">
             <h3>Bluetooth Headset</h3>
             <p>Price: $90</p>
-            <button onclick="addToCart(18)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-18"><button onclick="addToCart(18)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="19" data-name="Smart Watch 4" data-price="160" data-category="Electronics">
             <img src="https://uk.myfirst.tech/cdn/shop/files/3727_Product-Cover-Image_R1-Purple.jpg?v=1690441108&width=533" alt="Smart Watch 4">
             <h3>Smart Watch 4</h3>
             <p>Price: $160</p>
-            <button onclick="addToCart(19)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-19"><button onclick="addToCart(19)">Add to Cart</button></div>
         </div>
         <div class="product" data-id="20" data-name="Designer Sunglasses" data-price="120" data-category="Accessories">
             <img src="https://www.glassesindia.com/cdn/shop/products/IMG_20220313_132201.jpg?v=1647180658&width=823" alt="Designer Sunglasses">
             <h3>Designer Sunglasses</h3>
             <p>Price: $120</p>
-            <button onclick="addToCart(20)">Add to Cart</button>
+            <div class="product-cart-control" id="product-control-20"><button onclick="addToCart(20)">Add to Cart</button></div>
         </div>
     </section>
 
@@ -465,7 +504,7 @@
             const product = document.querySelector('.product[data-id="' + productId + '"]');
             const name = product.dataset.name;
             const price = Number(product.dataset.price);
-            const existing = cart.find(item => item.id === productId);
+            const existing = cart.find(item => Number(item.id) === productId);
 
             if (existing) {
                 existing.quantity++;
@@ -477,6 +516,39 @@
             updateCartUI();
         }
 
+        // Show Add to Cart before adding; show - quantity + after adding
+        function updateProductControls() {
+            document.querySelectorAll(".product").forEach(product => {
+                const productId = Number(product.dataset.id);
+                const control = document.getElementById("product-control-" + productId);
+                const item = cart.find(cartItem => Number(cartItem.id) === productId);
+                control.replaceChildren();
+
+                if (!item) {
+                    const addButton = document.createElement("button");
+                    addButton.textContent = "Add to Cart";
+                    addButton.onclick = () => addToCart(productId);
+                    control.appendChild(addButton);
+                } else {
+                    const minusButton = document.createElement("button");
+                    minusButton.textContent = "-";
+                    minusButton.setAttribute("aria-label", "Decrease " + product.dataset.name);
+                    minusButton.onclick = () => changeQuantity(productId, -1);
+
+                    const quantity = document.createElement("span");
+                    quantity.className = "quantity-number";
+                    quantity.textContent = item.quantity;
+
+                    const plusButton = document.createElement("button");
+                    plusButton.textContent = "+";
+                    plusButton.setAttribute("aria-label", "Increase " + product.dataset.name);
+                    plusButton.onclick = () => changeQuantity(productId, 1);
+
+                    control.append(minusButton, quantity, plusButton);
+                }
+            });
+        }
+
         // Display cart items and total
         function updateCartUI() {
             const cartItems = document.getElementById("cart-items");
@@ -485,21 +557,27 @@
             cart.forEach(item => {
                 const li = document.createElement("li");
                 const details = document.createElement("span");
+                details.className = "cart-item-details";
                 details.textContent = item.name + " - $" + item.price + " x " + item.quantity + " = $" + (item.price * item.quantity);
 
                 const minus = document.createElement("button");
                 minus.textContent = "-";
-                minus.onclick = () => changeQuantity(item.id, -1);
+                minus.setAttribute("aria-label", "Decrease " + item.name);
+                minus.onclick = () => changeQuantity(Number(item.id), -1);
+
+                const quantity = document.createElement("strong");
+                quantity.textContent = item.quantity;
 
                 const plus = document.createElement("button");
                 plus.textContent = "+";
-                plus.onclick = () => changeQuantity(item.id, 1);
+                plus.setAttribute("aria-label", "Increase " + item.name);
+                plus.onclick = () => changeQuantity(Number(item.id), 1);
 
                 const remove = document.createElement("button");
                 remove.textContent = "Remove";
-                remove.onclick = () => removeFromCart(item.id);
+                remove.onclick = () => removeFromCart(Number(item.id));
 
-                li.append(details, minus, plus, remove);
+                li.append(details, minus, quantity, plus, remove);
                 cartItems.appendChild(li);
             });
 
@@ -508,6 +586,8 @@
             document.getElementById("cart-count").textContent = totalItems;
             document.getElementById("total-amount").textContent = total;
             document.getElementById("total-payment").textContent = total;
+
+            updateProductControls();
         }
 
         function changeQuantity(productId, amount) {
@@ -572,7 +652,7 @@
         document.querySelectorAll("img").forEach(image => {
             image.onerror = function() {
                 this.onerror = null;
-                this.src = "https://placehold.co/400x250?text=Image+Unavailable";
+                this.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250"><rect width="100%" height="100%" fill="#eeeeee"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-family="Arial" font-size="18">Image unavailable</text></svg>');
             };
         });
 
