@@ -287,6 +287,12 @@
         </select>
     </div>
 
+    <p id="no-products" style="display: none; text-align: center; font-size: 22px; margin: 40px 0;">
+        No products found!
+        <br>
+        <span style="font-size: 16px;">Shop from our available products below.</span>
+    </p>
+
     <!-- Home Section -->
     <section id="home" class="products">
         <div class="product" data-id="1" data-name="Smart Watch" data-price="100" data-category="Electronics">
@@ -468,6 +474,7 @@
             const price = document.getElementById("price-filter").value;
             const sort = document.getElementById("sort-filter").value;
             const products = Array.from(document.querySelectorAll(".product"));
+            let found = 0;
 
             products.sort((a, b) => {
                 const priceA = Number(a.dataset.price);
@@ -489,9 +496,18 @@
                 if (price === "medium") priceMatches = amount >= 40 && amount <= 80;
                 if (price === "high") priceMatches = amount > 80;
 
-                product.style.display = nameMatches && categoryMatches && priceMatches ? "" : "none";
+                if (nameMatches && categoryMatches && priceMatches) {
+                    product.style.display = "";
+                    found++;
+                } else {
+                    product.style.display = "none";
+                }
+
                 document.getElementById("home").appendChild(product);
             });
+
+            document.getElementById("no-products").style.display =
+                found === 0 ? "block" : "none";
         }
 
         // Save cart in localStorage
