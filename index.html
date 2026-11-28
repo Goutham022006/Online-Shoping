@@ -456,7 +456,7 @@ function checkout() {
 function calculateTotal() {
     let total = 0;
     cart.forEach(item => {
-        total += item.price; // Assuming item has a price property
+        total += item.price*item.quantity; // Assuming item has a price property
     });
     return total;
 }
@@ -497,7 +497,7 @@ function calculateTotal() {
     document.getElementById('payment').style.display = 'none';
 
     // Manage carousel visibility
-    if (section === 'cart','payment') {
+    if (section === 'cart', section === 'payment') {
         document.getElementById('carousel').style.display = 'none'; // Hide carousel in cart
     } else {
         document.getElementById('carousel').style.display = 'block'; // Show carousel in other sections
