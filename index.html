@@ -249,7 +249,7 @@
         <div class="logo">E-Shop</div>
         <input type="text" class="search-bar" id="search-input" placeholder="Search products..." oninput="searchProducts()">
         <ul>
-            <li><a href="https://goutham022006.github.io/Online-Shoping/">Home</a></li>
+            <li><a href="https://goutham022006.github.io/Online-Shoping/" target="_blank" rel="noopener noreferrer">Home</a></li>
             <li><a href="#" onclick="showSection('cart')">Cart (<span id="cart-count">0</span>)</a></li>
             <li><a class="nav-link logout" href="#" onclick="logout(); return false;">Logout</a></li>
         </ul>
@@ -614,7 +614,7 @@
             document.getElementById("payment").style.display = "none";
             document.getElementById("carousel").style.display = section === "home" ? "block" : "none";
             document.querySelector(".filters").style.display = section === "home" ? "flex" : "none";
-            document.getElementById(section).style.display = "block";
+            document.getElementById(section).style.display = section === "home" ? "flex" : "block";
         }
 
         function checkout() {
