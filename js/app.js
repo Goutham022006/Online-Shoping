@@ -193,6 +193,7 @@
   }
 
   function setView(view) {
+    $("#hero").hidden = view !== "home";
     document.querySelectorAll("[data-page]").forEach((section) => {
       section.hidden = section.dataset.page !== view;
     });
