@@ -1,202 +1,583 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="E-Shop demo storefront with product search, filters, sorting and a persistent shopping cart.">
-  <title>E-Shop | Everyday essentials</title>
-  <style>
-    :root{--ink:#172033;--muted:#64748b;--line:#e5eaf1;--surface:#fff;--page:#f5f7fb;--brand:#4f46e5;--brand-dark:#3730a3;--accent:#f59e0b;--shadow:0 12px 32px rgba(15,23,42,.08)}
-    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
-    button,input,select{font:inherit}button{cursor:pointer}.site-header{background:#111827;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0f172a22}
-    .nav-wrap{max-width:1240px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:22px}.logo{font-size:1.45rem;font-weight:850;letter-spacing:-.06em;color:#fff;text-decoration:none;white-space:nowrap}.logo span{color:#a5b4fc}
-    .search-wrap{flex:1;position:relative}.search-wrap input{width:100%;border:1px solid #475569;border-radius:12px;background:#1f2937;color:white;padding:12px 15px 12px 42px;outline:none}.search-wrap input:focus{border-color:#a5b4fc;box-shadow:0 0 0 3px #818cf833}.search-icon{position:absolute;left:14px;top:9px;color:#cbd5e1;font-size:1.15rem}
-    .nav-actions{display:flex;gap:10px;align-items:center}.nav-btn{border:1px solid #475569;background:#1f2937;color:#fff;border-radius:10px;padding:10px 14px;font-weight:650}.nav-btn:hover{background:#374151}.cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:5px;border-radius:99px;background:#a5b4fc;color:#1e1b4b;font-size:.78rem;font-weight:800;padding:0 5px}
-    main{max-width:1240px;margin:auto;padding:26px 24px 60px}.hero{border-radius:22px;overflow:hidden;background:linear-gradient(115deg,#1e1b4b,#4338ca 58%,#818cf8);color:white;padding:clamp(28px,6vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:230px;margin-bottom:30px}.hero-copy{max-width:580px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:#c7d2fe}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.055em;margin:10px 0}.hero p{color:#e0e7ff;margin:0;max-width:480px}.hero-mark{font-size:clamp(4rem,12vw,8rem);filter:drop-shadow(0 14px 18px #11182755)}
-    .toolbar{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px}.section-heading h2{font-size:1.65rem;letter-spacing:-.04em;margin:0}.section-heading p{color:var(--muted);margin:3px 0 0}.filters{display:flex;flex-wrap:wrap;gap:10px}.control{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;color:var(--ink);min-width:150px}.control:focus{outline:3px solid #818cf833;border-color:var(--brand)}
-    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .18s,box-shadow .18s;min-width:0}.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.product-image{height:190px;background:#eef2ff;display:grid;place-items:center;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:contain;padding:12px}.product-info{padding:15px}.category{font-size:.72rem;color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.09em}.product-info h3{margin:5px 0 8px;font-size:1rem}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:1.1rem;font-weight:850}.add-btn,.primary-btn{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:10px 13px;font-weight:750}.add-btn:hover,.primary-btn:hover{background:var(--brand-dark)}.empty-state{grid-column:1/-1;text-align:center;background:white;border:1px dashed #cbd5e1;border-radius:16px;padding:42px;color:var(--muted)}
-    .view{display:none}.view.active{display:block}.cart-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.panel h2{margin:0 0 16px;letter-spacing:-.035em}.cart-list{display:grid;gap:12px}.cart-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:76px;height:76px;background:#f1f5f9;border-radius:10px;object-fit:contain;padding:5px}.cart-name{font-weight:750}.cart-sub{font-size:.9rem;color:var(--muted)}.quantity{display:flex;align-items:center;gap:9px;margin-top:7px}.quantity button,.remove-btn{border:1px solid var(--line);background:white;border-radius:8px;padding:4px 10px;color:var(--ink)}.quantity button:hover,.remove-btn:hover{background:#f1f5f9}.line-total{text-align:right;font-weight:800}.remove-btn{margin-top:6px;color:#b91c1c;font-size:.82rem}.summary-line{display:flex;justify-content:space-between;margin:10px 0;color:var(--muted)}.summary-total{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;color:var(--ink);font-weight:850;font-size:1.15rem}.wide{width:100%;margin-top:16px}.muted{color:var(--muted)}.back-btn{border:0;background:transparent;color:var(--brand);font-weight:750;padding:0;margin-bottom:16px}.demo-note{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:12px;padding:13px 15px;margin-bottom:18px;font-size:.92rem}.order-items{margin:12px 0;padding:0;list-style:none}.order-items li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:white;padding:11px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:20;display:none}.notice.show{display:block}footer{text-align:center;color:var(--muted);padding:26px 12px;border-top:1px solid var(--line)}
-    @media(max-width:950px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cart-layout{grid-template-columns:1fr 280px}.nav-wrap{gap:14px}}
-    @media(max-width:700px){.nav-wrap{padding:12px 16px;flex-wrap:wrap;gap:10px}.logo{font-size:1.25rem}.search-wrap{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.nav-btn{padding:9px 11px}main{padding:18px 16px 42px}.hero{min-height:190px;margin-bottom:23px}.hero-mark{font-size:4rem}.toolbar{align-items:stretch;flex-direction:column}.filters{display:grid;grid-template-columns:1fr 1fr}.control{min-width:0;width:100%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-image{height:155px}.product-info{padding:12px}.product-bottom{align-items:flex-start;flex-direction:column}.add-btn{width:100%}.cart-layout{grid-template-columns:1fr}.cart-row{grid-template-columns:60px minmax(0,1fr) auto;gap:9px}.cart-thumb{width:60px;height:60px}.line-total{font-size:.9rem}}
-    @media(max-width:380px){.product-grid{grid-template-columns:1fr 1fr}.product-image{height:125px}.filters{grid-template-columns:1fr}.hero-mark{display:none}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Website</title>
+    <style>
+        /* Navbar */
+        nav {
+            background-color: #3b3d3e;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+            position: relative; /* To position the dropdown */
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            margin-right: 15px;
+            padding: 10px;
+            border: 2px solid white;
+            border-radius: 25px;
+            width: 250px;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: #ffdd57; /* Highlight color on focus */
+            outline: none; /* Remove default outline */
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: none; /* Initially hide all images */
+        }
+
+        .carousel img.active {
+            display: block; /* Show the active image */
+        }
+
+        .carousel .prev, .carousel .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .carousel .prev {
+            left: 10px;
+        }
+
+        .carousel .next {
+            right: 10px;
+        }
+
+        /* Products Section */
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            flex: 1 1 calc(20% - 20px); /* Default to 5 items per row */
+            box-sizing: border-box; /* Ensure padding is included in width */
+            transition: transform 0.2s; /* Animation on hover */
+        }
+
+        .product:hover {
+            transform: scale(1.05); /* Scale effect on hover */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .product img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px; /* Rounded corners for buttons */
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        /* Cart Section */
+        .cart {
+            padding: 20px;
+        }
+
+        .cart ul {
+            list-style: none;
+        }
+
+        .cart ul li {
+            margin: 10px 0;
+        }
+
+        /* Payment Section */
+        .payment {
+            padding: 20px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .product {
+                flex: 1 1 calc(50% - 20px); /* 2 items per row on small screens */
+            }
+        }
+
+        @media (min-width: 769px) {
+            .product {
+                flex: 1 1 calc(20% - 20px); /* 5 items per row on large screens */
+            }
+        }
+
+
+        .filters select { padding: 9px; border: 1px solid #aaa; border-radius: 5px; }
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; gap: 10px; }
+            .search-bar { width: 100%; margin: 8px 0; }
+            nav ul { flex-wrap: wrap; }
+            .carousel img { height: 220px; }
+            .products { padding: 10px; gap: 10px; }
+            .product { flex: 1 1 calc(50% - 10px); }
+        }
+        .product img, .carousel img { max-width: 100%; }
+
+        /* Logout Button */
+        .logout {
+            margin-left: auto; /* Push to the right */
+            background-color: #070202; /* Bootstrap danger color */
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            color: white;
+        }
+
+        .logout:hover {
+            background-color: #645655; /* Darker red on hover */
+        }
+    </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="logo" href="#" id="home-link" aria-label="E-Shop home">E<span>-</span>Shop</a>
-      <label class="search-wrap" aria-label="Search products"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search products..." autocomplete="off"></label>
-      <div class="nav-actions"><button class="nav-btn" id="shop-btn">Shop</button><button class="nav-btn" id="cart-btn">Cart <span class="cart-count" id="cart-count">0</span></button></div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">E-Shop</div>
+        <input type="text" class="search-bar" id="search-input" placeholder="Search products..." oninput="searchProducts()">
+        <ul>
+            <li><a href="#" onclick="reloadHome('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('cart')">Cart (<span id="cart-count">0</span>)</a></li>
+            <li><a class="nav-link logout" href="#" onclick="logout(); return false;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="carousel" class="carousel">
+        <img src="https://opalwebdesign.com/wp-content/uploads/2014/03/ecommerce-SLIDER.jpg" class="active" alt="Slide 1">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/004/299/806/small/online-shopping-on-phone-buy-sell-business-digital-web-banner-application-money-advertising-payment-ecommerce-illustration-search-vector.jpg" alt="Slide 2">
+        <img src="https://www.shutterstock.com/image-vector/paper-art-shopping-online-on-260nw-2074005938.jpg" alt="Slide 3">
+        <img src="https://www.shutterstock.com/image-vector/ecommerce-website-banner-template-presents-260nw-2252124451.jpg" alt="Slide 4">
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
     </div>
-  </header>
-  <main>
-    <section class="view active" id="shop-view">
-      <div class="hero"><div class="hero-copy"><div class="eyebrow">The everyday edit</div><h1>Good finds.<br>Better days.</h1><p>Explore useful everyday essentials, discover something new and enjoy a simpler way to shop.</p></div><div class="hero-mark" aria-hidden="true">✦</div></div>
-      <div class="toolbar"><div class="section-heading"><h2>Explore products</h2><p id="result-count">20 products</p></div><div class="filters">
-        <select class="control" id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option value="Accessories">Accessories</option><option value="Clothing">Clothing</option><option value="Electronics">Electronics</option></select>
-        <select class="control" id="price-filter" aria-label="Filter by price"><option value="all">Any price</option><option value="0-40">Under $40</option><option value="40-80">$40 – $80</option><option value="80-999">Over $80</option></select>
-        <select class="control" id="sort-select" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option><option value="name">Name: A to Z</option></select>
-      </div></div>
-      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+
+    <div class="filters" style="padding: 10px 20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <select id="category-filter" onchange="filterProducts()">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+        <select id="price-filter" onchange="filterProducts()">
+            <option value="all">All Prices</option>
+            <option value="low">Under $40</option>
+            <option value="medium">$40 - $80</option>
+            <option value="high">Above $80</option>
+        </select>
+        <select id="sort-filter" onchange="filterProducts()">
+            <option value="default">Default Order</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="products">
+        <div class="product" data-id="1" data-name="Smart Watch" data-price="100" data-category="Electronics">
+            <img src="https://d2xamzlzrdbdbn.cloudfront.net/products/21bdaba1-f7ea-4803-9055-1758cbaadb1123080644_416x416.jpg" alt="Smart Watch">
+            <h3>Smart Watch</h3>
+            <p>Price: $100</p>
+            <button onclick="addToCart(1)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="2" data-name="Sunglasses" data-price="50" data-category="Accessories">
+            <img src="https://eyebuyclassic.com/cdn/shop/products/VintageSteampunkSquareSunglasses-17.jpg?v=1674749166&width=1445" alt="Sunglasses">
+            <h3>Sunglasses</h3>
+            <p>Price: $50</p>
+            <button onclick="addToCart(2)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="3" data-name="T-Shirt" data-price="25" data-category="Clothing">
+            <img src="https://chriscross.in/cdn/shop/files/ChrisCrossPlainNavyBlueT-Shirt.jpg?v=1695720154&width=2048" alt="T-Shirt">
+            <h3>T-Shirt</h3>
+            <p>Price: $25</p>
+            <button onclick="addToCart(3)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="4" data-name="Shirt" data-price="30" data-category="Clothing">
+            <img src="https://images-cdn.ubuy.co.in/65a1c94f1d13b77c3d5ae9c4-t-shirts-for-men-mens-summer-fashion.jpg" alt="Shirt">
+            <h3>Shirt</h3>
+            <p>Price: $30</p>
+            <button onclick="addToCart(4)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="5" data-name="Pants" data-price="40" data-category="Clothing">
+            <img src="https://cdn.shopify.com/s/files/1/1080/7430/files/FieldPants-Main-Tussock-RGB_54e84f7e-0b62-46cf-86e4-d21c1c9a73b0.jpg?v=1710449044" alt="Pants">
+            <h3>Pants</h3>
+            <p>Price: $40</p>
+            <button onclick="addToCart(5)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="6" data-name="Headset" data-price="75" data-category="Electronics">
+            <img src=" https://www.cherry-world.com/media/catalog/product/cache/661c0bae3bb54b88fbb1b415a9d390cb/x/t/xtrfy-h2-front_black_web.jpg"alt="Headset">
+            <h3>Headset</h3>
+            <p>Price: $75</p>
+            <button onclick="addToCart(6)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="7" data-name="Smart Watch 2" data-price="120" data-category="Electronics">
+            <img src="https://images-cdn.ubuy.co.in/633b12488d2edc65997f4c1f-smart-watch-bluetooth-smartwatch-touch.jpg" alt="Smart Watch 2">
+            <h3>Smart Watch 2</h3>
+            <p>Price: $120</p>
+            <button onclick="addToCart(7)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="8" data-name="Sunglasses 2" data-price="55" data-category="Accessories">
+            <img src="https://fashionrazor.com/cdn/shop/products/0_POLARKING-Brand-Stylish-Steampunk-Metal-Frame-Polarized-Sunglasses-For-Men-Driving-Sun-Glasses-For-Traveling-Fishing_1_4f9e71d2-2803-47e3-906b-d1b61735165b_500x.jpg?v=1598089508" alt="Sunglasses 2">
+            <h3>Sunglasses 2</h3>
+            <p>Price: $55</p>
+            <button onclick="addToCart(8)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="9" data-name="Casual T-Shirt" data-price="28" data-category="Clothing">
+            <img src="https://i5.walmartimages.com/seo/Lake-Life-Funny-T-Shirt-X-Large-Dark-Gray-Heather_1440d2cf-b215-4960-be20-9154481c4905.7030e37773a13d97eda2af2e2f648f8e.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" alt="Casual T-Shirt">
+            <h3>Casual T-Shirt</h3>
+            <p>Price: $28</p>
+            <button onclick="addToCart(9)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="10" data-name="Formal Shirt" data-price="35" data-category="Clothing">
+            <img src="https://bolesofboyle.com/cdn/shop/products/1653135995_003337_NAVY_1080x.jpg?v=1653136313" alt="Formal Shirt">
+            <h3>Formal Shirt</h3>
+            <p>Price: $35</p>
+            <button onclick="addToCart(10)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="11" data-name="Jeans" data-price="60" data-category="Clothing">
+            <img src="https://5.imimg.com/data5/MT/IX/KZ/SELLER-63099246/kids-stylish-jeans-250x250.jpg" alt="Jeans">
+            <h3>Jeans</h3>
+            <p>Price: $60</p>
+            <button onclick="addToCart(11)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="12" data-name="Wireless Headset" data-price="80" data-category="Electronics">
+            <img src="https://www.bhphotovideo.com/images/fb/logitech_g_981_001268_pro_x_2_wireless_1763227.jpg" alt="Wireless Headset">
+            <h3>Wireless Headset</h3>
+            <p>Price: $80</p>
+            <button onclick="addToCart(12)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="13" data-name="Smart Watch 3" data-price="150" data-category="Electronics">
+            <img src="https://www.maximawatches.com/cdn/shop/products/X142PBSB661001_62b2f73e-fff8-4468-b222-b59eb838c6eb.png?v=1651902208" alt="Smart Watch 3">
+            <h3>Smart Watch 3</h3>
+            <p>Price: $150</p>
+            <button onclick="addToCart(13)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="14" data-name="Sunglasses 3" data-price="45" data-category="Accessories">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAGkgokQWkeIrVRPnZyhMWocf70GRzDiU9Xw&s" alt="Sunglasses 3">
+            <h3>Sunglasses 3</h3>
+            <p>Price: $45</p>
+            <button onclick="addToCart(14)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="15" data-name="Sports T-Shirt" data-price="30" data-category="Clothing">
+            <img src="https://shop.inkholic.in/wp-content/uploads/2021/12/RN1900.jpg" alt="Sports T-Shirt">
+            <h3>Sports T-Shirt</h3>
+            <p>Price: $30</p>
+            <button onclick="addToCart(15)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="16" data-name="Cotton Shirt" data-price="50" data-category="Clothing">
+            <img src="https://www.alayacotton.in/cdn/shop/products/ElegantSlimFitMenFullSleeveShirt_Tan_1ff9db35-d281-4054-8288-272449420a75.jpg?v=1655962467&width=1080" alt="Cotton Shirt">
+            <h3>Cotton Shirt</h3>
+            <p>Price: $50</p>
+            <button onclick="addToCart(16)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="17" data-name="Khaki Pants" data-price="70" data-category="Clothing">
+            <img src="https://hardwick.com/cdn/shop/files/730_KP03_KHAK_2048x2048_299cf1fd-eef8-4c51-b176-866d1cff61a4.jpg?v=1700579820" alt="Khaki Pants">
+            <h3>Khaki Pants</h3>
+            <p>Price: $70</p>
+            <button onclick="addToCart(17)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="18" data-name="Bluetooth Headset" data-price="90" data-category="Electronics">
+            <img src="https://m.media-amazon.com/images/I/61oXiDcwvPL._AC_UF1000,1000_QL80_.jpg" alt="Bluetooth Headset">
+            <h3>Bluetooth Headset</h3>
+            <p>Price: $90</p>
+            <button onclick="addToCart(18)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="19" data-name="Smart Watch 4" data-price="160" data-category="Electronics">
+            <img src="https://uk.myfirst.tech/cdn/shop/files/3727_Product-Cover-Image_R1-Purple.jpg?v=1690441108&width=533" alt="Smart Watch 4">
+            <h3>Smart Watch 4</h3>
+            <p>Price: $160</p>
+            <button onclick="addToCart(19)">Add to Cart</button>
+        </div>
+        <div class="product" data-id="20" data-name="Designer Sunglasses" data-price="120" data-category="Accessories">
+            <img src="https://www.glassesindia.com/cdn/shop/products/IMG_20220313_132201.jpg?v=1647180658&width=823" alt="Designer Sunglasses">
+            <h3>Designer Sunglasses</h3>
+            <p>Price: $120</p>
+            <button onclick="addToCart(20)">Add to Cart</button>
+        </div>
     </section>
-    <section class="view" id="cart-view">
-      <button class="back-btn" id="continue-shopping">← Continue shopping</button>
-      <div class="section-heading" style="margin-bottom:18px"><h2>Your cart</h2><p>Review your items before checkout.</p></div>
-      <div class="cart-layout"><div class="panel"><div class="cart-list" id="cart-items"></div></div><aside class="panel"><h2>Order summary</h2><div class="summary-line"><span>Items</span><strong id="summary-count">0</strong></div><div class="summary-line"><span>Subtotal</span><strong id="summary-subtotal">$0.00</strong></div><div class="summary-line"><span>Shipping</span><strong>Free</strong></div><div class="summary-line summary-total"><span>Total</span><strong id="cart-total">$0.00</strong></div><button class="primary-btn wide" id="checkout-btn">Continue to demo checkout</button></aside></div>
+
+    <!-- Cart Section -->
+    <section id="cart" class="cart" style="display:none;">
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <p>Total: $<span id="total-amount">0</span></p>
+        <button onclick="checkout()">Checkout</button>
     </section>
-    <section class="view" id="checkout-view">
-      <button class="back-btn" id="back-to-cart">← Back to cart</button>
-      <div class="section-heading" style="margin-bottom:18px"><h2>Demo checkout</h2><p>Review your order and complete the demonstration flow.</p></div>
-      <div class="demo-note"><strong>Demo only:</strong> This website does not process real payments, collect card details, or connect to a payment gateway. The button below simulates placing an order.</div>
-      <div class="cart-layout"><div class="panel"><h2>Order items</h2><ul class="order-items" id="checkout-items"></ul></div><aside class="panel"><h2>Order total</h2><div class="summary-line"><span>Items</span><strong id="checkout-count">0</strong></div><div class="summary-line summary-total"><span>Total</span><strong id="checkout-total">$0.00</strong></div><button class="primary-btn wide" id="place-order-btn">Place demo order</button></aside></div>
+
+    <!-- Payment Section -->
+    <section id="payment" class="payment" style="display:none;">
+        <h2>Demo Checkout</h2>
+        <p>This is a demo only. No real payment will be processed.</p>
+        <p>Total: $<span id="total-payment">0</span></p>
+        <button onclick="completePayment()">Place Demo Order</button>
     </section>
-    <section class="view" id="success-view">
-      <div class="panel" style="max-width:620px;margin:45px auto;text-align:center;padding:38px 24px"><div style="font-size:3rem" aria-hidden="true">✓</div><h2>Demo order placed!</h2><p class="muted">Your sample order has been completed. No payment was taken.</p><button class="primary-btn" id="return-shop-btn">Continue shopping</button></div>
-    </section>
-  </main>
-  <footer>E-Shop · A front-end shopping demo. No real payments are processed.</footer>
-  <div class="notice" id="notice" role="status" aria-live="polite"></div>
-  <script>
-    "use strict";
-    const products = [
-      {id:1,name:"Smart Watch",price:100,category:"Electronics",image:"https://d2xamzlzrdbdbn.cloudfront.net/products/21bdaba1-f7ea-4803-9055-1758cbaadb1123080644_416x416.jpg"},
-      {id:2,name:"Sunglasses",price:50,category:"Accessories",image:"https://eyebuyclassic.com/cdn/shop/products/VintageSteampunkSquareSunglasses-17.jpg?v=1674749166&width=1445"},
-      {id:3,name:"T-Shirt",price:25,category:"Clothing",image:"https://chriscross.in/cdn/shop/files/ChrisCrossPlainNavyBlueT-Shirt.jpg?v=1695720154&width=2048"},
-      {id:4,name:"Shirt",price:30,category:"Clothing",image:"https://images-cdn.ubuy.co.in/65a1c94f1d13b77c3d5ae9c4-t-shirts-for-men-mens-summer-fashion.jpg"},
-      {id:5,name:"Pants",price:40,category:"Clothing",image:"https://cdn.shopify.com/s/files/1/1080/7430/files/FieldPants-Main-Tussock-RGB_54e84f7e-0b62-46cf-86e4-d21c1c9a73b0.jpg?v=1710449044"},
-      {id:6,name:"Headset",price:75,category:"Electronics",image:"https://www.cherry-world.com/media/catalog/product/cache/661c0bae3bb54b88fbb1b415a9d390cb/x/t/xtrfy-h2-front_black_web.jpg"},
-      {id:7,name:"Smart Watch 2",price:120,category:"Electronics",image:"https://images-cdn.ubuy.co.in/633b12488d2edc65997f4c1f-smart-watch-bluetooth-smartwatch-touch.jpg"},
-      {id:8,name:"Sunglasses 2",price:55,category:"Accessories",image:"https://fashionrazor.com/cdn/shop/products/0_POLARKING-Brand-Stylish-Steampunk-Metal-Frame-Polarized-Sunglasses-For-Men-Driving-Sun-Glasses-For-Traveling-Fishing_1_4f9e71d2-2803-47e3-906b-d1b61735165b_500x.jpg?v=1598089508"},
-      {id:9,name:"Casual T-Shirt",price:28,category:"Clothing",image:"https://i5.walmartimages.com/seo/Lake-Life-Funny-T-Shirt-X-Large-Dark-Gray-Heather_1440d2cf-b215-4960-be20-9154481c4905.7030e37773a13d97eda2af2e2f648f8e.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF"},
-      {id:10,name:"Formal Shirt",price:35,category:"Clothing",image:"https://bolesofboyle.com/cdn/shop/products/1653135995_003337_NAVY_1080x.jpg?v=1653136313"},
-      {id:11,name:"Jeans",price:60,category:"Clothing",image:"https://5.imimg.com/data5/MT/IX/KZ/SELLER-63099246/kids-stylish-jeans-250x250.jpg"},
-      {id:12,name:"Wireless Headset",price:80,category:"Electronics",image:"https://www.bhphotovideo.com/images/fb/logitech_g_981_001268_pro_x_2_wireless_1763227.jpg"},
-      {id:13,name:"Smart Watch 3",price:150,category:"Electronics",image:"https://www.maximawatches.com/cdn/shop/products/X142PBSB661001_62b2f73e-fff8-4468-b222-b59eb838c6eb.png?v=1651902208"},
-      {id:14,name:"Sunglasses 3",price:45,category:"Accessories",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAGkgokQWkeIrVRPnZyhMWocf70GRzDiU9Xw&s"},
-      {id:15,name:"Sports T-Shirt",price:30,category:"Clothing",image:"https://shop.inkholic.in/wp-content/uploads/2021/12/RN1900.jpg"},
-      {id:16,name:"Cotton Shirt",price:50,category:"Clothing",image:"https://www.alayacotton.in/cdn/shop/products/ElegantSlimFitMenFullSleeveShirt_Tan_1ff9db35-d281-4054-8288-272449420a75.jpg?v=1655962467&width=1080"},
-      {id:17,name:"Khaki Pants",price:70,category:"Clothing",image:"https://hardwick.com/cdn/shop/files/730_KP03_KHAK_2048x2048_299cf1fd-eef8-4c51-b176-866d1cff61a4.jpg?v=1700579820"},
-      {id:18,name:"Bluetooth Headset",price:90,category:"Electronics",image:"https://m.media-amazon.com/images/I/61oXiDcwvPL._AC_UF1000,1000_QL80_.jpg"},
-      {id:19,name:"Smart Watch 4",price:160,category:"Electronics",image:"https://uk.myfirst.tech/cdn/shop/files/3727_Product-Cover-Image_R1-Purple.jpg?v=1690441108&width=533"},
-      {id:20,name:"Designer Sunglasses",price:120,category:"Accessories",image:"https://www.glassesindia.com/cdn/shop/products/IMG_20220313_132201.jpg?v=1647180658&width=823"}
-    ];
-    const CART_KEY = "eshop-cart-v2";
-    let cart = loadCart();
-    const $ = (id) => document.getElementById(id);
-    const money = (value) => "$" + value.toFixed(2);
-    function loadCart() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-        if (!Array.isArray(saved)) return [];
-        return saved.filter(item => products.some(p => p.id === Number(item.id)) && Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0)
-          .map(item => ({id:Number(item.id),quantity:Math.min(99,Number(item.quantity))}));
-      } catch (error) { return []; }
-    }
-    function saveCart() {
-      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
-      catch (error) { showNotice("Unable to save cart in this browser."); }
-    }
-    function productFor(id) { return products.find(product => product.id === Number(id)); }
-    function cartQuantity() { return cart.reduce((sum,item) => sum + item.quantity,0); }
-    function cartTotal() { return cart.reduce((sum,item) => { const product=productFor(item.id); return sum + (product ? product.price*item.quantity : 0); },0); }
-    function showNotice(message) {
-      const notice=$("notice"); notice.textContent=message; notice.classList.add("show");
-      window.clearTimeout(showNotice.timer); showNotice.timer=window.setTimeout(()=>notice.classList.remove("show"),2200);
-    }
-    function showView(name) {
-      document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
-      $(name+"-view").classList.add("active");
-      $("search-input").disabled = name !== "shop";
-      window.scrollTo({top:0,behavior:"smooth"});
-      if(name==="cart") renderCart();
-      if(name==="checkout") renderCheckout();
-    }
-    function makeImage(src,alt,className) {
-      const img=document.createElement("img"); img.src=src.trim(); img.alt=alt; img.loading="lazy"; if(className) img.className=className;
-      img.addEventListener("error",()=>{img.onerror=null;img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220"><rect width="320" height="220" fill="#eef2ff"/><text x="160" y="105" text-anchor="middle" font-family="Arial" font-size="18" fill="#64748b">Image unavailable</text><text x="160" y="132" text-anchor="middle" font-family="Arial" font-size="13" fill="#94a3b8">E-Shop</text></svg>');});
-      return img;
-    }
-    function renderProducts() {
-      const query=$("search-input").value.trim().toLowerCase(), category=$("category-filter").value, range=$("price-filter").value, sort=$("sort-select").value;
-      let shown=products.filter(product=>{
-        const matchesSearch=product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query);
-        const matchesCategory=category==="all" || product.category===category;
-        let matchesPrice=true;
-        if(range!=="all"){const [min,max]=range.split("-").map(Number);matchesPrice=product.price>=min && product.price<max;}
-        return matchesSearch && matchesCategory && matchesPrice;
-      });
-      if(sort==="price-low") shown.sort((a,b)=>a.price-b.price);
-      if(sort==="price-high") shown.sort((a,b)=>b.price-a.price);
-      if(sort==="name") shown.sort((a,b)=>a.name.localeCompare(b.name));
-      $("result-count").textContent=shown.length+" product"+(shown.length===1?"":"s")+" found";
-      const grid=$("product-grid"); grid.replaceChildren();
-      if(!shown.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="No products match your search. Try another keyword or filter.";grid.appendChild(empty);return;}
-      shown.forEach(product=>{
-        const card=document.createElement("article");card.className="product-card";
-        const imageWrap=document.createElement("div");imageWrap.className="product-image";imageWrap.appendChild(makeImage(product.image,product.name));
-        const info=document.createElement("div");info.className="product-info";
-        const categoryLabel=document.createElement("div");categoryLabel.className="category";categoryLabel.textContent=product.category;
-        const title=document.createElement("h3");title.textContent=product.name;
-        const bottom=document.createElement("div");bottom.className="product-bottom";
-        const price=document.createElement("span");price.className="price";price.textContent=money(product.price);
-        const add=document.createElement("button");add.className="add-btn";add.type="button";add.textContent="Add to cart";add.addEventListener("click",()=>addToCart(product.id));
-        bottom.append(price,add);info.append(categoryLabel,title,bottom);card.append(imageWrap,info);grid.appendChild(card);
-      });
-    }
-    function addToCart(id) {
-      const existing=cart.find(item=>item.id===id);
-      if(existing){if(existing.quantity>=99){showNotice("Maximum quantity reached.");return;}existing.quantity+=1;}
-      else cart.push({id,quantity:1});
-      saveCart();renderCartCount();showNotice(productFor(id).name+" added to cart.");
-    }
-    function changeQuantity(id,delta) {
-      const item=cart.find(entry=>entry.id===id);if(!item)return;
-      item.quantity+=delta;if(item.quantity<=0)cart=cart.filter(entry=>entry.id!==id);
-      if(item.quantity>99)item.quantity=99;
-      saveCart();renderCart();renderCartCount();
-    }
-    function removeFromCart(id) {cart=cart.filter(item=>item.id!==id);saveCart();renderCart();renderCartCount();}
-    function renderCartCount() {$("cart-count").textContent=cartQuantity();}
-    function renderCart() {
-      const list=$("cart-items");list.replaceChildren();
-      $("summary-count").textContent=cartQuantity();$("summary-subtotal").textContent=money(cartTotal());$("cart-total").textContent=money(cartTotal());
-      $("checkout-btn").disabled=cart.length===0;$("checkout-btn").style.opacity=cart.length===0?".55":"1";
-      if(!cart.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="Your cart is empty. Find something you love in the shop.";list.appendChild(empty);return;}
-      cart.forEach(item=>{
-        const product=productFor(item.id);if(!product)return;
-        const row=document.createElement("div");row.className="cart-row";
-        row.appendChild(makeImage(product.image,product.name,"cart-thumb"));
-        const details=document.createElement("div"),name=document.createElement("div"),sub=document.createElement("div"),quantity=document.createElement("div");
-        name.className="cart-name";name.textContent=product.name;sub.className="cart-sub";sub.textContent=money(product.price)+" each";
-        quantity.className="quantity";
-        const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Decrease "+product.name+" quantity");minus.addEventListener("click",()=>changeQuantity(product.id,-1));
-        const count=document.createElement("span");count.textContent=item.quantity;
-        const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Increase "+product.name+" quantity");plus.addEventListener("click",()=>changeQuantity(product.id,1));
-        quantity.append(minus,count,plus);details.append(name,sub,quantity);
-        const actions=document.createElement("div"),total=document.createElement("div"),remove=document.createElement("button");
-        actions.className="line-total";total.textContent=money(product.price*item.quantity);remove.className="remove-btn";remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>removeFromCart(product.id));actions.append(total,remove);
-        row.append(details,actions);list.appendChild(row);
-      });
-    }
-    function renderCheckout() {
-      $("checkout-items").replaceChildren();
-      cart.forEach(item=>{const product=productFor(item.id);if(!product)return;const li=document.createElement("li"),label=document.createElement("span"),value=document.createElement("strong");label.textContent=product.name+" × "+item.quantity;value.textContent=money(product.price*item.quantity);li.append(label,value);$("checkout-items").appendChild(li);});
-      $("checkout-count").textContent=cartQuantity();$("checkout-total").textContent=money(cartTotal());
-    }
-    $("home-link").addEventListener("click",event=>{event.preventDefault();showView("shop");});
-    $("shop-btn").addEventListener("click",()=>showView("shop"));
-    $("cart-btn").addEventListener("click",()=>showView("cart"));
-    $("continue-shopping").addEventListener("click",()=>showView("shop"));
-    $("back-to-cart").addEventListener("click",()=>showView("cart"));
-    $("checkout-btn").addEventListener("click",()=>{if(!cart.length){showNotice("Your cart is empty.");return;}showView("checkout");});
-    $("place-order-btn").addEventListener("click",()=>{if(!cart.length){showView("cart");return;}cart=[];saveCart();renderCartCount();showView("success");});
-    $("return-shop-btn").addEventListener("click",()=>showView("shop"));
-    $("search-input").addEventListener("input",renderProducts);
-    $("category-filter").addEventListener("change",renderProducts);
-    $("price-filter").addEventListener("change",renderProducts);
-    $("sort-select").addEventListener("change",renderProducts);
-    renderProducts();renderCartCount();
-  </script>
+
+    <script>
+        let cart = [];
+        let currentSlide = 0;
+
+        // Load the saved cart when the page opens
+        try {
+            cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (!Array.isArray(cart)) cart = [];
+        } catch (error) {
+            cart = [];
+        }
+
+        // Carousel
+        function showSlide(index) {
+            const slides = document.querySelectorAll(".carousel img");
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === index);
+            });
+        }
+
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll(".carousel img");
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        setInterval(() => changeSlide(1), 3000);
+
+        // Search products
+        function searchProducts() {
+            filterProducts();
+        }
+
+        // Search, category filter, price filter and sorting
+        function filterProducts() {
+            const search = document.getElementById("search-input").value.toLowerCase();
+            const category = document.getElementById("category-filter").value;
+            const price = document.getElementById("price-filter").value;
+            const sort = document.getElementById("sort-filter").value;
+            const products = Array.from(document.querySelectorAll(".product"));
+
+            products.sort((a, b) => {
+                const priceA = Number(a.dataset.price);
+                const priceB = Number(b.dataset.price);
+
+                if (sort === "low-high") return priceA - priceB;
+                if (sort === "high-low") return priceB - priceA;
+                if (sort === "name") return a.dataset.name.localeCompare(b.dataset.name);
+                return Number(a.dataset.id) - Number(b.dataset.id);
+            });
+
+            products.forEach(product => {
+                const nameMatches = product.dataset.name.toLowerCase().includes(search);
+                const categoryMatches = category === "all" || product.dataset.category === category;
+                const amount = Number(product.dataset.price);
+                let priceMatches = true;
+
+                if (price === "low") priceMatches = amount < 40;
+                if (price === "medium") priceMatches = amount >= 40 && amount <= 80;
+                if (price === "high") priceMatches = amount > 80;
+
+                product.style.display = nameMatches && categoryMatches && priceMatches ? "block" : "none";
+                document.getElementById("home").appendChild(product);
+            });
+        }
+
+        // Save cart in localStorage
+        function saveCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        // Add a product to the cart
+        function addToCart(productId) {
+            const product = document.querySelector('.product[data-id="' + productId + '"]');
+            const name = product.dataset.name;
+            const price = Number(product.dataset.price);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ id: productId, name: name, price: price, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartUI();
+        }
+
+        // Display cart items and total
+        function updateCartUI() {
+            const cartItems = document.getElementById("cart-items");
+            cartItems.replaceChildren();
+
+            cart.forEach(item => {
+                const li = document.createElement("li");
+                const details = document.createElement("span");
+                details.textContent = item.name + " - $" + item.price + " x " + item.quantity + " = $" + (item.price * item.quantity);
+
+                const minus = document.createElement("button");
+                minus.textContent = "-";
+                minus.onclick = () => changeQuantity(item.id, -1);
+
+                const plus = document.createElement("button");
+                plus.textContent = "+";
+                plus.onclick = () => changeQuantity(item.id, 1);
+
+                const remove = document.createElement("button");
+                remove.textContent = "Remove";
+                remove.onclick = () => removeFromCart(item.id);
+
+                li.append(details, minus, plus, remove);
+                cartItems.appendChild(li);
+            });
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            document.getElementById("cart-count").textContent = totalItems;
+            document.getElementById("total-amount").textContent = total;
+            document.getElementById("total-payment").textContent = total;
+        }
+
+        function changeQuantity(productId, amount) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+            item.quantity += amount;
+            if (item.quantity <= 0) removeFromCart(productId);
+            else {
+                saveCart();
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+        }
+
+        // Show Home, Cart or Checkout
+        function showSection(section) {
+            document.getElementById("home").style.display = "none";
+            document.getElementById("cart").style.display = "none";
+            document.getElementById("payment").style.display = "none";
+            document.getElementById("carousel").style.display = section === "home" ? "block" : "none";
+            document.querySelector(".filters").style.display = section === "home" ? "flex" : "none";
+            document.getElementById(section).style.display = "block";
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            document.getElementById("total-payment").textContent = calculateTotal();
+            showSection("payment");
+        }
+
+        function calculateTotal() {
+            return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        }
+
+        // This is only a demo checkout. It does not take a real payment.
+        function completePayment() {
+            if (cart.length === 0) return;
+            alert("Demo order placed. No payment was taken.");
+            cart = [];
+            saveCart();
+            updateCartUI();
+            showSection("home");
+        }
+
+        function reloadHome() {
+            showSection("home");
+        }
+
+        function logout() {
+            alert("This demo does not have user login.");
+        }
+
+        // Show a fallback if a product or carousel image cannot load
+        document.querySelectorAll("img").forEach(image => {
+            image.onerror = function() {
+                this.onerror = null;
+                this.src = "https://placehold.co/400x250?text=Image+Unavailable";
+            };
+        });
+
+        updateCartUI();
+        filterProducts();
+    </script>
 </body>
 </html>
