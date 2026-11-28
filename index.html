@@ -489,7 +489,7 @@
                 if (price === "medium") priceMatches = amount >= 40 && amount <= 80;
                 if (price === "high") priceMatches = amount > 80;
 
-                product.style.display = nameMatches && categoryMatches && priceMatches ? "block" : "none";
+                product.style.display = nameMatches && categoryMatches && priceMatches ? "" : "none";
                 document.getElementById("home").appendChild(product);
             });
         }
