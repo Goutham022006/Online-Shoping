@@ -515,10 +515,21 @@
                 found === 0 ? "block" : "none";
         }
 
-        // Save cart in localStorage
+        // Save a local backup and sync the cart to Supabase when cloud sync is ready.
         function saveCart() {
             localStorage.setItem("cart", JSON.stringify(cart));
+
+            if (window.persistCartToCloud && window.cloudCartUserId) {
+                window.persistCartToCloud(window.cloudCartUserId, cart);
+            }
         }
+
+        // Called by the authentication module after the cloud cart has loaded.
+        window.setCartFromCloud = function (items) {
+            cart = Array.isArray(items) ? items : [];
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartUI();
+        };
 
         // Add a product to the cart
         function addToCart(productId) {
@@ -684,13 +695,83 @@
     <script type="module">
         import { supabase } from "./supabase.js";
 
-        // Check for an active Supabase session before displaying the shop.
-        const { data: { session }, error } = await supabase.auth.getSession();
+        // Keep cloud writes in order so a slower earlier request cannot overwrite a newer cart.
+        let cartSaveQueue = Promise.resolve();
 
-        if (error || !session) {
+        window.persistCartToCloud = function (userId, items) {
+            const itemsSnapshot = JSON.parse(JSON.stringify(items));
+
+            cartSaveQueue = cartSaveQueue.then(async () => {
+                const { error } = await supabase
+                    .from("user_carts")
+                    .upsert(
+                        {
+                            user_id: userId,
+                            items: itemsSnapshot,
+                            updated_at: new Date().toISOString()
+                        },
+                        { onConflict: "user_id" }
+                    );
+
+                if (error) {
+                    console.error("Could not sync cart to Supabase:", error);
+                }
+            });
+
+            return cartSaveQueue;
+        };
+
+        // Check for an active Supabase session before displaying the shop.
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+
+        if (sessionError || !session) {
             window.location.replace("login.html");
         } else {
-            // Reveal the shop only after the session has been verified.
+            // Load the signed-in user's cart from the database.
+            const { data: cloudCart, error: cartError } = await supabase
+                .from("user_carts")
+                .select("items")
+                .eq("user_id", session.user.id)
+                .maybeSingle();
+
+            if (cartError) {
+                console.error("Could not load cart from Supabase:", cartError);
+                alert("Your cloud cart could not be loaded. Please refresh and try again. Cart changes may not sync across browsers.");
+            } else if (cloudCart) {
+                // The cloud cart is the source of truth when a saved row exists.
+                window.setCartFromCloud(cloudCart.items);
+                window.cloudCartUserId = session.user.id;
+            } else {
+                // First login to cloud carts: migrate this browser's existing cart.
+                let localCart = [];
+                try {
+                    const savedCart = JSON.parse(localStorage.getItem("cart"));
+                    if (Array.isArray(savedCart)) localCart = savedCart;
+                } catch (error) {
+                    console.warn("Could not read the local cart; starting with an empty cart.", error);
+                }
+
+                const { error: migrationError } = await supabase
+                    .from("user_carts")
+                    .upsert(
+                        {
+                            user_id: session.user.id,
+                            items: localCart,
+                            updated_at: new Date().toISOString()
+                        },
+                        { onConflict: "user_id" }
+                    );
+
+                if (migrationError) {
+                    console.error("Could not migrate the local cart:", migrationError);
+                    alert("Your cart could not be saved to the cloud. Please refresh and try again.");
+                } else {
+                    window.setCartFromCloud(localCart);
+                    window.cloudCartUserId = session.user.id;
+                }
+            }
+
+            // Reveal the shop only after authentication and cart loading have finished.
             document.body.style.visibility = "visible";
         }
 
