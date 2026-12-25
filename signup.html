@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | E-Shop</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+        }
+        nav {
+            background: #3b3d3e;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: bold; }
+        nav a { color: white; text-decoration: none; }
+        .page {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 16px;
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 32px;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.08);
+        }
+        h1 { margin: 0 0 8px; color: #292929; font-size: 26px; }
+        .subtitle { margin: 0 0 24px; color: #666; }
+        label { display: block; margin: 16px 0 7px; font-weight: bold; color: #333; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        input:focus { outline: 2px solid #999; border-color: #555; }
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            border: 0;
+            border-radius: 5px;
+            background: #333;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #555; }
+        button:disabled { opacity: .65; cursor: not-allowed; }
+        #message { margin-top: 16px; font-size: 14px; line-height: 1.5; }
+        .login-link { margin-top: 20px; text-align: center; color: #555; }
+        .login-link a { color: #222; font-weight: bold; }
+        @media (max-width: 480px) {
+            .card { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">E-Shop</div>
+        <a href="./">Home</a>
+    </nav>
+
+    <main class="page">
+        <section class="card">
+            <h1>Create your account</h1>
+            <p class="subtitle">Sign up to get started with E-Shop.</p>
+
+            <form id="signup-form">
+                <label for="full-name">Full name</label>
+                <input id="full-name" type="text" autocomplete="name" required>
+
+                <label for="email">Email address</label>
+                <input id="email" type="email" autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="new-password" minlength="6" required>
+
+                <label for="confirm-password">Confirm password</label>
+                <input id="confirm-password" type="password" autocomplete="new-password" minlength="6" required>
+
+                <button id="signup-button" type="submit">Create account</button>
+                <p id="message" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="login-link">Already have an account? <a href="login.html">Log in</a></p>
+        </section>
+    </main>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        const form = document.getElementById("signup-form");
+        const button = document.getElementById("signup-button");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const fullName = document.getElementById("full-name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+
+            message.textContent = "";
+            message.style.color = "#b00020";
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match. Please check them.";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Creating account...";
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: { full_name: fullName },
+                        emailRedirectTo: "https://goutham022006.github.io/Online-Shoping/"
+                    }
+                });
+
+                if (error) throw error;
+
+                message.style.color = "#176b36";
+                message.textContent = data.session
+                    ? "Account created successfully. You can now log in."
+                    : "Account created! Please check your email and click the confirmation link before logging in.";
+                form.reset();
+            } catch (error) {
+                message.textContent = error.message || "Unable to create your account. Please try again.";
+            } finally {
+                button.disabled = false;
+                button.textContent = "Create account";
+            }
+        });
+    </script>
+</body>
+</html>

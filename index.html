@@ -240,7 +240,12 @@
         .logout:hover {
             background-color: #645655; /* Darker red on hover */
         }
-    </style>
+            /* Keep the shop hidden until Supabase confirms an active session. */
+        body {
+            visibility: hidden;
+        }
+
+</style>
 </head>
 <body>
 
@@ -661,7 +666,7 @@
         }
 
         function logout() {
-            alert("This demo does not have user login.");
+            // Replaced by the Supabase authentication module below.
         }
 
         // Show a fallback if a product or carousel image cannot load
@@ -674,6 +679,32 @@
 
         updateCartUI();
         filterProducts();
+    </script>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        // Check for an active Supabase session before displaying the shop.
+        const { data: { session }, error } = await supabase.auth.getSession();
+
+        if (error || !session) {
+            window.location.replace("login.html");
+        } else {
+            // Reveal the shop only after the session has been verified.
+            document.body.style.visibility = "visible";
+        }
+
+        // Replace the old demo logout with real Supabase logout.
+        window.logout = async function () {
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                alert("Logout failed: " + error.message);
+                return;
+            }
+
+            window.location.href = "login.html";
+        };
     </script>
 </body>
 </html>
