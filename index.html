@@ -240,7 +240,12 @@
         .logout:hover {
             background-color: #645655; /* Darker red on hover */
         }
-    </style>
+            /* Keep the shop hidden until Supabase confirms an active session. */
+        body {
+            visibility: hidden;
+        }
+
+</style>
 </head>
 <body>
 
@@ -683,7 +688,10 @@
         const { data: { session }, error } = await supabase.auth.getSession();
 
         if (error || !session) {
-            window.location.href = "login.html";
+            window.location.replace("login.html");
+        } else {
+            // Reveal the shop only after the session has been verified.
+            document.body.style.visibility = "visible";
         }
 
         // Replace the old demo logout with real Supabase logout.
