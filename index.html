@@ -701,7 +701,10 @@
         window.persistCartToCloud = function (userId, items) {
             const itemsSnapshot = JSON.parse(JSON.stringify(items));
 
-            cartSaveQueue = cartSaveQueue.then(async () => {
+            // Recover the queue after an unexpected failure so later cart changes can still save.
+            cartSaveQueue = cartSaveQueue.catch(error => {
+                console.error("Previous cart sync failed:", error);
+            }).then(async () => {
                 const { error } = await supabase
                     .from("user_carts")
                     .upsert(
@@ -715,6 +718,7 @@
 
                 if (error) {
                     console.error("Could not sync cart to Supabase:", error);
+                    alert("Your cart changed in this browser, but the cloud save failed. Please check your connection and try again.");
                 }
             });
 
@@ -741,14 +745,22 @@
                 // The cloud cart is the source of truth when a saved row exists.
                 window.setCartFromCloud(cloudCart.items);
                 window.cloudCartUserId = session.user.id;
+                localStorage.setItem("cart_owner_user_id", session.user.id);
             } else {
-                // First login to cloud carts: migrate this browser's existing cart.
+                // Migrate a legacy local cart only when it is not marked as belonging to another account.
                 let localCart = [];
-                try {
-                    const savedCart = JSON.parse(localStorage.getItem("cart"));
-                    if (Array.isArray(savedCart)) localCart = savedCart;
-                } catch (error) {
-                    console.warn("Could not read the local cart; starting with an empty cart.", error);
+                const previousCartUserId = localStorage.getItem("cart_owner_user_id");
+
+                if (!previousCartUserId || previousCartUserId === session.user.id) {
+                    try {
+                        const savedCart = JSON.parse(localStorage.getItem("cart"));
+                        if (Array.isArray(savedCart)) localCart = savedCart;
+                    } catch (error) {
+                        console.warn("Could not read the local cart; starting with an empty cart.", error);
+                    }
+                } else {
+                    // Never copy the previous account's browser cart into this account.
+                    localStorage.setItem("cart", "[]");
                 }
 
                 const { error: migrationError } = await supabase
@@ -768,6 +780,7 @@
                 } else {
                     window.setCartFromCloud(localCart);
                     window.cloudCartUserId = session.user.id;
+                    localStorage.setItem("cart_owner_user_id", session.user.id);
                 }
             }
 
